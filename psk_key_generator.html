@@ -3,49 +3,94 @@
 <head>
   <meta charset="utf-8">
   <title>Key / PSK Generator</title>
+
   <style>
+    :root {
+      --bg: #f6f7f9;
+      --fg: #111;
+      --box: #ffffff;
+      --border: #ddd;
+      --button: #e9eaec;
+    }
+
+    [data-theme="dark"] {
+      --bg: #121212;
+      --fg: #eaeaea;
+      --box: #1e1e1e;
+      --border: #333;
+      --button: #2a2a2a;
+    }
+
     body {
       font-family: system-ui, sans-serif;
-      background: #f6f7f9;
+      background: var(--bg);
+      color: var(--fg);
       padding: 2rem;
     }
+
     .box {
       max-width: 520px;
       margin: auto;
-      background: white;
+      background: var(--box);
       padding: 1.5rem;
       border-radius: 8px;
+      border: 1px solid var(--border);
       box-shadow: 0 2px 8px rgba(0,0,0,.1);
     }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
     label {
       font-weight: 600;
       margin-top: 1rem;
       display: block;
     }
+
     select, button, textarea {
       width: 100%;
       margin-top: .5rem;
       padding: .5rem;
       font-size: 1rem;
+      background: var(--button);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
     }
+
     textarea {
       height: 90px;
       font-family: monospace;
+      resize: none;
     }
+
     button {
       cursor: pointer;
     }
+
+    .theme-btn {
+      width: auto;
+      padding: .3rem .6rem;
+      font-size: .85rem;
+    }
+
     .hint {
       font-size: .85rem;
-      color: #555;
-      margin-top: .25rem;
+      color: #777;
+      margin-top: .5rem;
     }
   </style>
 </head>
 <body>
 
 <div class="box">
-  <h2>Key / PSK Generator</h2>
+  <div class="top">
+    <h2>Key / PSK Generator</h2>
+    <button class="theme-btn" onclick="toggleTheme()">🌙 / ☀️</button>
+  </div>
 
   <label for="bits">Key size (bits)</label>
   <select id="bits">
@@ -100,6 +145,24 @@
     const output = document.getElementById('output');
     output.select();
     document.execCommand('copy');
+  }
+
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('theme', theme);
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.dataset.theme;
+    setTheme(current === 'dark' ? 'light' : 'dark');
+  }
+
+  // init theme
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme) {
+    setTheme(savedTheme);
+  } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    setTheme('dark');
   }
 </script>
 
